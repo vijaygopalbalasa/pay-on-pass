@@ -1,4 +1,4 @@
-# [App Name]
+# Pay on Pass
 
 > Built with Arc Studio - money-powered apps in minutes
 
@@ -16,8 +16,8 @@ Pay on Pass: USDC task escrow on Arc. A buyer funds a task with USDC, a worker s
 - Web3: wagmi v2, viem v2, ConnectKit
 - Contracts: Solidity 0.8.28 + Foundry. Sources in `contracts/`, unit tests in `contracts/test/*.t.sol`. Build with `bun run contracts:build` (`forge build`), test with `bun run contracts:test` (`forge test`).
 - Wallet: injected (MetaMask, etc.)
-- Chain: Arc Testnet (Chain ID: 5042002, imported from `viem/chains`)
-- Token: USDC (6 decimals) (Address: 0x3600000000000000000000000000000000000000, Chain: Arc Testnet)
+- Chain: Arc Testnet (Chain ID: 5042002, imported from `viem/chains`) by default; Arc mainnet (Chain ID: 5042) when built with `VITE_NETWORK=ARC-MAINNET`
+- Token: USDC (6 decimals) (Address: 0x3600000000000000000000000000000000000000, the same on Arc Testnet and mainnet)
 - Toasts: Sonner
 
 ## Deployed Contracts
@@ -40,7 +40,7 @@ Live at `0x1d587d48fa5e8bf338d4b00830d24760c029fb88` (chain 5042), source verifi
 - `src/components/NewTaskForm.tsx` - Two-step approve + createTask form
 - `src/components/TaskCard.tsx` - Task display + worker/checker/refund actions + withdraw
 - `src/hooks/useTasks.ts` - Reads TaskCreated events + getTask for live task list
-- `src/escrow-config.ts` - Contract address + ABI, per-network config (testnet + mainnet stubs)
+- `src/escrow-config.ts` - Contract address + ABI, per-network config (testnet and mainnet addresses)
 - `src/lib/utils.ts` - hashText, formatUsdc, parseUsdc, status labels
 - `src/config.ts` - wagmi config (chains, connectors, transports)
 - `contracts/PayOnPassEscrow.sol` - Escrow contract
